@@ -499,9 +499,7 @@ class BaseWavefront(ABC):
             # Helper fn to add line breaks in plot titles,
             # tweaked to put in particular places for aesthetics
             for prep in ['after', 'before']:
-                if prep in title:
-                    part1, part2 = title.split(prep)
-                    return part1 + prep + "\n" + "\n".join(textwrap.wrap(part2, 30))
+                pass
             return "\n".join(textwrap.wrap(title, 30))
 
         # now display the chosen selection..
