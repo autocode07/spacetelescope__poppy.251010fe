@@ -2324,7 +2324,7 @@ class CompoundOpticalSystem(OpticalSystem):
 # ------ core Optical Element Classes ------
 
 
-class OpticalElement(object):
+class OpticalElement():
     """ Base class for all optical elements, whether from FITS files or analytic functions.
 
     If instantiated on its own, this just produces a null optical element (empty space,
