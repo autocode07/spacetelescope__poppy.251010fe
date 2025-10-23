@@ -1307,26 +1307,6 @@ class Wavefront(BaseWavefront):
 
         return pixel_scale_y * y, pixel_scale_x * x
 
-    def coordinates(self):
-        """ Return Y, X coordinates for this wavefront, in the manner of numpy.indices()
-
-        This function knows about the offset resulting from FFTs. Use it whenever computing anything
-        measured in wavefront coordinates.
-
-        Returns
-        -------
-        Y, X :  array_like
-            Wavefront coordinates in either meters or arcseconds for pupil and image, respectively
-        """
-
-        if self.planetype == PlaneType.pupil:
-            return type(self).pupil_coordinates(self.shape, self.pixelscale)
-        elif self.planetype == PlaneType.image:
-            return Wavefront.image_coordinates(self.shape, self.pixelscale,
-                                               self._last_transform_type, self._image_centered)
-        else:
-            raise RuntimeError("Unknown plane type (should be pupil or image!)")
-
     @classmethod
     def from_fresnel_wavefront(cls, fresnel_wavefront, verbose=False):
         """Convert a Fresnel type wavefront object to a Fraunhofer one
